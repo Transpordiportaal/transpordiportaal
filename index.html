@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="et">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+    <meta name="title-et" content="Transpordiportaal">
+    <meta name="title-en" content="Transport portal">
     <title>Transpordiportaal</title>
+    <script src="lang.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <style>
@@ -43,13 +46,19 @@
     </div>
 
     <nav class="navbar">
-        <a id="active-nav" href="index.html">Avaleht</a>
-        <a href="rahvusvahelised_maanteeveaosed.html">Rahvusvahelised maanteeveosed</a>
-        <a href="kasulik_teada.html">Kasulik teada</a>
-        <a href="kontakt.html">Kontakt</a>
+        <a id="active-nav" href="index.html"><span class="et">Avaleht</span><span class="en">Home</span></a>
+        <a href="rahvusvahelised_maanteeveaosed.html"><span class="et">Rahvusvahelised
+                maanteeveosed</span><span class="en">International road freight</span></a>
+        <a href="kasulik_teada.html"><span class="et">Kasulik teada</span><span class="en">Good to know</span></a>
+        <a href="kontakt.html"><span class="et">Kontakt</span><span class="en">Contact</span></a>
+        <div class="lang-switch" role="group" aria-label="Keel / Language">
+            <button type="button" data-set-lang="et">ET</button>
+            <button type="button" data-set-lang="en">EN</button>
+        </div>
     </nav>
 
-    <div class="content">
+    <!-- ===== EESTI KEEL ===== -->
+    <div class="content et">
         <h1>Hea transpordiportaali kasutaja!</h1>
 
         <p>
@@ -89,12 +98,81 @@
             <dd>Eelistatud haagis veose transportimiseks.</dd>
         </dl>
 
+        <h2>Kuidas tabelit kasutada?</h2>
+        <ul>
+            <li>Iga veeru päises on filter. Klõpsa sellel ja pane linnuke ühele või mitmele väärtusele
+                (nt Kardintreiler ja Bokstreiler korraga).</li>
+            <li>Pane linnuke rea alguses nende veoste ette, mis sulle sobivad. Märgitud veosed jäävad sinu brauserisse
+                meelde ka siis, kui lehe sulged.</li>
+            <li>Nupp <strong>„Näita ainult märgituid“</strong> jätab tabelisse ainult sinu märgitud veosed.</li>
+            <li>Kaardil näed märgitud veoste lähtekohta (oranž) ja sihtkohta (roheline).</li>
+        </ul>
+
         <p>
             Lehelt <strong>„Kasulik teada“</strong> saab lugeda lühikirjeldust haagiste tüüpidest.
             Leiad riikide kahetähelised lühendid ja tarneklauslite lühikirjelduse.
         </p>
 
         <p><strong>Edukat kasutamist ja õppimist!</strong></p>
+    </div>
+
+    <!-- ===== ENGLISH ===== -->
+    <div class="content en">
+        <h1>Dear user of the transport portal!</h1>
+
+        <p>
+            The transport portal is meant for use in studies, above all for load planning
+            and organising international transport.
+        </p>
+
+        <h2>Using the international road freight database:</h2>
+
+        <div class="highlight">
+            <p>Each row of the database stands for one customer and one load.</p>
+        </div>
+
+        <dl>
+            <dt>Departure</dt>
+            <dd>The date when the load must be loaded.</dd>
+
+            <dt>Origin country</dt>
+            <dd>The country where the load is located (e.g. GER, FRA, HUN, POL etc.).</dd>
+
+            <dt>Origin city</dt>
+            <dd>The city or settlement where the load must be picked up.</dd>
+
+            <dt>Destination country</dt>
+            <dd>The country where the load must be transported to (e.g. EST).</dd>
+
+            <dt>Destination city</dt>
+            <dd>The city or settlement where the load is unloaded.</dd>
+
+            <dt>Loading metres (LDM)</dt>
+            <dd>The amount of cargo, i.e. how much space the load needs in the vehicle.</dd>
+
+            <dt>Weight (t)</dt>
+            <dd>The weight of the load in tonnes.</dd>
+
+            <dt>Trailer type</dt>
+            <dd>The preferred trailer for transporting the load.</dd>
+        </dl>
+
+        <h2>How to use the table?</h2>
+        <ul>
+            <li>Each column header has a filter. Click it and tick one or more values
+                (e.g. Curtainsider and Box trailer at the same time).</li>
+            <li>Tick the box at the start of the row for the loads that suit you. Your selected loads are remembered
+                in your browser even after you close the page.</li>
+            <li>The <strong>“Show selected only”</strong> button leaves only your selected loads in the table.</li>
+            <li>The map shows the origin (orange) and destination (green) of the selected loads.</li>
+        </ul>
+
+        <p>
+            On the <strong>“Good to know”</strong> page you can read short descriptions of trailer types,
+            find two-letter country codes and a short overview of the Incoterms delivery terms.
+        </p>
+
+        <p><strong>Enjoy using the portal and good luck with your studies!</strong></p>
     </div>
 
 

@@ -1,81 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="et">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title-et" content="Transpordiportaal - Rahvusvahelised maanteeveosed">
+    <meta name="title-en" content="Transport portal - International road freight">
+    <title>Transpordiportaal - Rahvusvahelised maanteeveosed</title>
+    <script src="lang.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
-    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <!-- Kaart: Leaflet + OpenStreetMap (tasuta) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="style.css">
     <script src="data.js"></script>
-    <title>Transpordiportaal</title>
+    <script src="cities.js"></script>
 </head>
 
 <body>
 
     <nav class="navbar">
-        <a href="index.html">Avaleht</a>
-        <a id="active-nav" href="rahvusvahelised_maanteeveaosed.html">Rahvusvahelised maanteeveosed</a>
-        <a href="kasulik_teada.html">Kasulik teada</a>
-        <a href="kontakt.html">Kontakt</a>
+        <a href="index.html"><span class="et">Avaleht</span><span class="en">Home</span></a>
+        <a id="active-nav" href="rahvusvahelised_maanteeveaosed.html"><span class="et">Rahvusvahelised
+                maanteeveosed</span><span class="en">International road freight</span></a>
+        <a href="kasulik_teada.html"><span class="et">Kasulik teada</span><span class="en">Good to know</span></a>
+        <a href="kontakt.html"><span class="et">Kontakt</span><span class="en">Contact</span></a>
+        <div class="lang-switch" role="group" aria-label="Keel / Language">
+            <button type="button" data-set-lang="et">ET</button>
+            <button type="button" data-set-lang="en">EN</button>
+        </div>
     </nav>
 
     <div style="margin: 12px;">
-        <h1 style="text-align: center;">Transpordiportaal</h1>
+        <h1 style="text-align: center;">
+            <span class="et">Transpordiportaal</span><span class="en">Transport portal</span>
+        </h1>
     </div>
     <hr>
 
-    <div class="content" style="margin: 12px;">
-        <table id="infoTable" class="display">
-            <thead id="infoTableHeader">
-            </thead>
-        </table>
+    <div class="toolbar">
+        <button type="button" id="onlyMarked" class="tool-btn" aria-pressed="false">
+            <span class="et">Näita ainult märgituid</span><span class="en">Show selected only</span>
+        </button>
+        <span class="mark-count">
+            <span class="et">Märgitud veoseid:</span><span class="en">Selected loads:</span>
+            <b id="markCount">0</b>
+        </span>
+        <button type="button" id="clearMarks" class="tool-btn">
+            <span class="et">Eemalda kõik märgid</span><span class="en">Clear all selections</span>
+        </button>
+        <button type="button" id="clearFilters" class="tool-btn">
+            <span class="et">Tühjenda filtrid</span><span class="en">Clear filters</span>
+        </button>
     </div>
+
+    <div class="portal-layout">
+        <div class="table-wrap">
+            <table id="infoTable" class="display"></table>
+        </div>
+
+        <aside class="map-wrap">
+            <div id="map"></div>
+            <div class="map-legend">
+                <span><i class="dot dot-from"></i><span class="et">Lähtekoht</span><span class="en">Origin</span></span>
+                <span><i class="dot dot-to"></i><span class="et">Sihtkoht</span><span class="en">Destination</span></span>
+            </div>
+            <p id="mapHint" class="map-hint">
+                <span class="et">Märgi tabelis veoseid (linnuke rea alguses), et näha neid kaardil.</span>
+                <span class="en">Tick loads in the table (box at the start of the row) to see them on the map.</span>
+            </p>
+            <p id="mapMissing" class="map-hint" hidden></p>
+        </aside>
+    </div>
+
+    <script src="portal.js"></script>
 </body>
-
-<script>
-    $(document).ready(function () {
-        $('#infoTable').DataTable();
-    });
-
-    new DataTable('#infoTable', {
-        initComplete: function () {
-            this.api()
-                .columns()
-                .every(function () {
-                    let column = this;
-
-                    // Create select element
-                    let select = document.createElement('select');
-                    select.add(new Option(''));
-                    column.header().appendChild(select);
-
-                    // Apply listener for user change in value
-                    select.addEventListener('change', function () {
-                        column
-                            .search(select.value, { exact: true })
-                            .draw();
-                    });
-
-                    // Add list of options
-                    column
-                        .data()
-                        .unique()
-                        .sort()
-                        .each(function (d, j) {
-                            select.add(new Option(d));
-                        });
-                });
-        },
-        language: {
-            url: 'https://cdn.datatables.net/plug-ins/2.2.2/i18n/et.json',
-        },
-        columns: dataColumns,
-        data: dataSet,
-        pageLength: 25,
-    });
-</script>
 
 </html>

@@ -115,3 +115,268 @@
       padding: 10px;
       margin-bottom: 15px;
   }
+
+  /* ---------- Keelevalik ---------- */
+  html[data-lang="en"] .et,
+  html:not([data-lang="en"]) .en {
+      display: none !important;
+  }
+
+  .navbar {
+      flex-wrap: wrap;
+      align-items: stretch;
+  }
+
+  .lang-switch {
+      display: flex;
+      margin-left: 12px;
+  }
+
+  .lang-switch button {
+      border: 2px solid #005a9c;
+      background: white;
+      color: #005a9c;
+      font-weight: bold;
+      padding: 0 12px;
+      cursor: pointer;
+      font-size: 14px;
+  }
+
+  .lang-switch button[aria-pressed="true"] {
+      background: #005a9c;
+      color: white;
+  }
+
+  .lang-switch button + button {
+      border-left: none;
+  }
+
+  @media (max-width: 700px) {
+      body {
+          margin: 12px;
+      }
+
+      .lang-switch {
+          margin: 8px 0 0 0;
+          width: 100%;
+          justify-content: center;
+      }
+
+      .lang-switch button {
+          padding: 6px 16px;
+      }
+  }
+
+
+  /* ---------- Veoste tabel, filtrid ja kaart ---------- */
+  .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin: 12px;
+  }
+
+  .tool-btn {
+      border: 1px solid #005a9c;
+      background: white;
+      color: #005a9c;
+      padding: 6px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+  }
+
+  .tool-btn:hover {
+      background: #e1f1ff;
+  }
+
+  .tool-btn[aria-pressed="true"] {
+      background: #005a9c;
+      color: white;
+  }
+
+  .mark-count {
+      font-size: 15px;
+  }
+
+  .portal-layout {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin: 12px;
+  }
+
+  .table-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+  }
+
+  .map-wrap {
+      flex: 0 0 36%;
+      position: sticky;
+      top: 12px;
+  }
+
+  #map {
+      height: calc(100vh - 110px);
+      min-height: 380px;
+      border: 1px solid #c9d6e2;
+      border-radius: 4px;
+  }
+
+  @media (max-width: 1100px) {
+      .portal-layout {
+          flex-direction: column;
+      }
+
+      .map-wrap {
+          position: static;
+          width: 100%;
+          flex-basis: auto;
+      }
+
+      #map {
+          height: 60vh;
+      }
+  }
+
+  .map-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+      font-size: 14px;
+  }
+
+  .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -1px;
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px #999;
+  }
+
+  .dot-from {
+      background: #e8590c;
+  }
+
+  .dot-to {
+      background: #2b8a3e;
+  }
+
+  .map-hint {
+      color: #555;
+      font-size: 14px;
+      margin: 6px 0;
+  }
+
+  #infoTable th {
+      vertical-align: top;
+  }
+
+  #infoTable th.mark-col,
+  #infoTable td.mark-col {
+      width: 28px;
+      text-align: center;
+      padding-left: 4px;
+      padding-right: 4px;
+      cursor: pointer;
+  }
+
+  #infoTable input.mark {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      vertical-align: middle;
+  }
+
+  #infoTable tbody tr.marked,
+  #infoTable tbody tr.marked > * {
+      background-color: #d3f9d8 !important;
+      box-shadow: none !important;
+  }
+
+  .mf-btn {
+      display: block;
+      margin-top: 6px;
+      max-width: 100%;
+      padding: 3px 6px;
+      border: 1px solid #c9d6e2;
+      border-radius: 3px;
+      background: white;
+      color: #333;
+      font-weight: normal;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+  }
+
+  .mf-btn.active {
+      background: #fff3bf;
+      border-color: #f08c00;
+      font-weight: bold;
+  }
+
+  .mf-panel {
+      position: absolute;
+      z-index: 2000;
+      width: 240px;
+      background: white;
+      border: 1px solid #9fb6cc;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      padding: 8px;
+      font-size: 14px;
+  }
+
+  .mf-panel[hidden] {
+      display: none;
+  }
+
+  .mf-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 5px;
+      margin-bottom: 6px;
+  }
+
+  .mf-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+  }
+
+  .mf-actions button {
+      flex: 1;
+      font-size: 12px;
+      padding: 4px;
+      cursor: pointer;
+  }
+
+  .mf-list {
+      max-height: 280px;
+      overflow-y: auto;
+  }
+
+  .mf-item {
+      display: block;
+      padding: 3px 2px;
+      cursor: pointer;
+      line-height: 1.3;
+  }
+
+  .mf-item:hover {
+      background: #e1f1ff;
+  }
+
+  .mf-item[hidden] {
+      display: none;
+  }
