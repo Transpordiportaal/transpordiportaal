@@ -211,6 +211,11 @@
   .table-wrap {
       flex: 1 1 auto;
       min-width: 0;
+      width: 100%;
+  }
+
+  /* Kitsal ekraanil keritakse ainult tabelit, otsing ja lehenupud jäävad nähtavale */
+  .table-wrap .dt-layout-table > .dt-layout-cell {
       overflow-x: auto;
   }
 

@@ -39,6 +39,10 @@
         if (COLS[col].kind === 'trailer' && TRAILER_EN[v]) return bi(esc(v), esc(TRAILER_EN[v]));
         return esc(v);
     }
+    // Filtri väärtus: numbrite puhul on "3" ja "3.0" sama väärtus
+    function filterKey(col, v) {
+        return COLS[col].kind === 'num' && !isNaN(parseFloat(v)) ? String(parseFloat(v)) : v;
+    }
     function compareValues(col, a, b) {
         var kind = COLS[col].kind;
         if (kind === 'date') return dateKey(a) < dateKey(b) ? -1 : dateKey(a) > dateKey(b) ? 1 : 0;
@@ -103,7 +107,7 @@
         if (settings.nTable.id !== 'infoTable') return true;
         if (onlyMarked && !marked.has(row.k)) return false;
         for (var i = 0; i < filters.length; i++) {
-            if (filters[i].size && !filters[i].has(row.c[i])) return false;
+            if (filters[i].size && !filters[i].has(filterKey(i, row.c[i]))) return false;
         }
         return true;
     });
@@ -205,7 +209,7 @@
     window.addEventListener('resize', closePanel);
 
     function buildFilter(col, host) {
-        var values = Array.from(new Set(rows.map(function (r) { return r.c[col]; })))
+        var values = Array.from(new Set(rows.map(function (r) { return filterKey(col, r.c[col]); })))
             .filter(function (v) { return v !== ''; })
             .sort(function (a, b) { return compareValues(col, a, b); });
         var selected = filters[col];
